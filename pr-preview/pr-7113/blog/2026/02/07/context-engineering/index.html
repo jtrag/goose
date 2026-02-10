@@ -20,7 +20,7 @@
 
 
 <link rel="alternate" type="text/plain" title="LLM context" href="/goose/llms.txt"><link rel="stylesheet" href="/goose/pr-preview/pr-7113/assets/css/styles.85445723.css">
-<script src="/goose/pr-preview/pr-7113/assets/js/runtime~main.f16cf08d.js" defer="defer"></script>
+<script src="/goose/pr-preview/pr-7113/assets/js/runtime~main.212c6771.js" defer="defer"></script>
 <script src="/goose/pr-preview/pr-7113/assets/js/main.ab5e64b7.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -43,7 +43,7 @@
 <blockquote>
 <p>“What environment am I dropping this model into?”</p>
 </blockquote>
-<p>That’s a completely different problem, and now it has a name. <strong>Context engineering</strong>.</p>
+<p>That’s a completely different problem, and now it has a name. <strong><a href="https://block.github.io/goose/docs/guides/context-engineering/" target="_blank" rel="noopener noreferrer" class="">Context engineering</a></strong>.</p>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-abstraction-that-broke">The abstraction that broke<a href="#the-abstraction-that-broke" class="hash-link" aria-label="Direct link to The abstraction that broke" title="Direct link to The abstraction that broke" translate="no">​</a></h2>
 <p>One shot prompting worked when agents were party tricks. You crafted a clever prompt, you got a clever answer, and by “clever answer” I mean a fully “working” app, so everyone clapped. But the moment we asked agents to plan, remember, call tools, and operate across multiple steps, the definition of “worked” fell apart.</p>
@@ -59,7 +59,7 @@
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-do-i-actually-do-this">How do I actually do this?<a href="#how-do-i-actually-do-this" class="hash-link" aria-label="Direct link to How do I actually do this?" title="Direct link to How do I actually do this?" translate="no">​</a></h2>
 <p>When I started building our skills marketplace, one shot prompting alone couldn&#x27;t cut it. My normal workflow involved researching in one place and implementing in another, and every time I switched tools I had to re-explain the same decisions. Context wasn’t living inside the system. It was living in my head. The agent would forget, I would remember, and the entire session became an exercise in rehydration instead of progress.</p>
-<p>That was the moment I experimented with RPI. Not because it was trendy, but because the alternative had become tedious.</p>
+<p>That was the moment I experimented with <a href="https://block.github.io/goose/docs/tutorials/rpi" target="_blank" rel="noopener noreferrer" class="">RPI</a>. Not because it was trendy, but because the alternative had become tedious.</p>
 <p>You don’t have to adopt RPI, or any new pattern, tomorrow to benefit from this. You can simulate the shift in your next session with a small change in how you start.</p>
 <p>Before you execute anything, put your agent in chat only mode and run this handoff.</p>
 <p><strong>Step 1: Align on the finish line</strong></p>
