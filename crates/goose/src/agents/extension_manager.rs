@@ -803,6 +803,11 @@ impl ExtensionManager {
                     "Invalid extension type: Frontend extensions cannot be added as server extensions".to_string()
                 ));
             }
+            ExtensionConfig::Skill { .. } => {
+                // Skills are handled by the platform extension "skills", which scans all registered configs.
+                // We return successfully so that the registration is persisted in config.yaml.
+                return Ok(());
+            }
         };
 
         let server_info = client.get_info().cloned();

@@ -1,8 +1,9 @@
 use super::{parse_frontmatter, Source, SourceKind};
 use crate::agents::builtin_skills;
-use crate::agents::extension::PlatformExtensionContext;
+use crate::agents::extension::{ExtensionConfig, PlatformExtensionContext};
 use crate::agents::mcp_client::{Error, McpClientTrait};
 use crate::agents::tool_execution::ToolCallContext;
+use crate::config::extensions::get_enabled_extensions;
 use crate::config::paths::Paths;
 use async_trait::async_trait;
 use rmcp::model::{
@@ -167,10 +168,21 @@ fn discover_skills(working_dir: &Path) -> Vec<Source> {
     .flatten()
     .collect();
 
+    let registered_dirs: Vec<PathBuf> = get_enabled_extensions()
+        .into_iter()
+        .filter_map(|ext| match ext {
+            ExtensionConfig::Skill { path, .. } => Some(path),
+            _ => None,
+        })
+        .collect();
+
     for dir in local_dirs {
         sources.extend(scan_skills_from_dir(&dir, &mut seen));
     }
     for dir in global_dirs {
+        sources.extend(scan_skills_from_dir(&dir, &mut seen));
+    }
+    for dir in registered_dirs {
         sources.extend(scan_skills_from_dir(&dir, &mut seen));
     }
 

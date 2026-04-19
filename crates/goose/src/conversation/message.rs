@@ -601,6 +601,9 @@ pub struct MessageMetadata {
     pub user_visible: bool,
     /// Whether the message should be included in the agent's context window
     pub agent_visible: bool,
+    /// Persistence-weighted relevance score for hierarchical scaling
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub score: Option<f64>,
 }
 
 impl Default for MessageMetadata {
@@ -608,6 +611,7 @@ impl Default for MessageMetadata {
         MessageMetadata {
             user_visible: true,
             agent_visible: true,
+            score: None,
         }
     }
 }
@@ -618,6 +622,7 @@ impl MessageMetadata {
         MessageMetadata {
             user_visible: false,
             agent_visible: true,
+            score: None,
         }
     }
 
@@ -626,6 +631,7 @@ impl MessageMetadata {
         MessageMetadata {
             user_visible: true,
             agent_visible: false,
+            score: None,
         }
     }
 
@@ -634,6 +640,15 @@ impl MessageMetadata {
         MessageMetadata {
             user_visible: false,
             agent_visible: false,
+            score: None,
+        }
+    }
+
+    /// Return a copy with a specific relevance score
+    pub fn with_score(self, score: f64) -> Self {
+        Self {
+            score: Some(score),
+            ..self
         }
     }
 

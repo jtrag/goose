@@ -277,6 +277,20 @@ pub enum ExtensionConfig {
         #[serde(default)]
         available_tools: Vec<String>,
     },
+    /// A skill directory containing a SKILL.md file
+    #[serde(rename = "skill")]
+    Skill {
+        /// The name used to identify this skill
+        name: String,
+        #[serde(default)]
+        #[serde(deserialize_with = "deserialize_null_with_default")]
+        #[schema(required)]
+        description: String,
+        /// The path to the skill directory
+        path: std::path::PathBuf,
+        #[serde(default)]
+        available_tools: Vec<String>,
+    },
 }
 
 impl Default for ExtensionConfig {
@@ -391,6 +405,7 @@ impl ExtensionConfig {
             Self::Platform { name, .. } => name,
             Self::Frontend { name, .. } => name,
             Self::InlinePython { name, .. } => name,
+            Self::Skill { name, .. } => name,
         }
         .to_string()
     }
@@ -415,6 +430,9 @@ impl ExtensionConfig {
                 available_tools, ..
             }
             | Self::Frontend {
+                available_tools, ..
+            }
+            | Self::Skill {
                 available_tools, ..
             } => available_tools,
         };
@@ -509,6 +527,9 @@ impl std::fmt::Display for ExtensionConfig {
             }
             ExtensionConfig::InlinePython { name, code, .. } => {
                 write!(f, "InlinePython({}: {} chars)", name, code.len())
+            }
+            ExtensionConfig::Skill { name, path, .. } => {
+                write!(f, "Skill({}: {})", name, path.display())
             }
         }
     }

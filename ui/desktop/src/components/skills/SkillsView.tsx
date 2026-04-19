@@ -5,7 +5,7 @@ import { Card } from '../ui/card';
 import { Button } from '../ui/button';
 import { Skeleton } from '../ui/skeleton';
 import { MainPanelLayout } from '../Layout/MainPanelLayout';
-import { getSlashCommands } from '../../api';
+import { getSlashCommands, addExtension } from '../../api';
 import { errorMessage } from '../../utils/conversionUtils';
 import { getInitialWorkingDir } from '../../utils/workingDir';
 import { defineMessages, useIntl } from '../../i18n';
@@ -136,6 +136,38 @@ export default function SkillsView() {
     }
   }, []);
 
+  const [adding, setAdding] = useState(false);
+
+  const handleAddSkill = async () => {
+    try {
+      const result = await window.electron.directoryChooser();
+      if (!result.canceled && result.filePaths.length > 0) {
+        setAdding(true);
+        const path = result.filePaths[0];
+        // Use the directory name as the skill name
+        const name = path.split('/').pop() || 'new-skill';
+        await addExtension({
+          body: {
+            config: {
+              type: 'skill',
+              name: name,
+              description: `Registered skill from ${path}`,
+              path: path,
+            },
+            // We use a dummy session_id as Skill registration is global to the config
+            session_id: 'global',
+          },
+          throwOnError: true,
+        });
+        await loadSkills();
+      }
+    } catch (err) {
+      setError(errorMessage(err, 'Failed to add skill'));
+    } finally {
+      setAdding(false);
+    }
+  };
+
   useEffect(() => {
     loadSkills();
   }, [loadSkills]);
@@ -216,11 +248,11 @@ export default function SkillsView() {
                 variant="outline"
                 size="sm"
                 className="flex items-center gap-2"
-                disabled
-                title={intl.formatMessage(i18n.comingSoon)}
+                onClick={handleAddSkill}
+                disabled={adding}
               >
-                <Plus className="w-4 h-4" />
-                {intl.formatMessage(i18n.addSkill)}
+                <Plus className={`w-4 h-4 ${adding ? 'animate-spin' : ''}`} />
+                {adding ? 'Adding...' : intl.formatMessage(i18n.addSkill)}
               </Button>
             </div>
             <p className="text-sm text-text-secondary mb-1">

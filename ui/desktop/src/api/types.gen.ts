@@ -437,14 +437,22 @@ export type ExtensionConfig = {
     dependencies?: Array<string> | null;
     description: string;
     /**
-     * The name used to identify this extension
-     */
-    name: string;
-    /**
      * Timeout in seconds
      */
     timeout?: number | null;
     type: 'inline_python';
+} | {
+    available_tools?: Array<string>;
+    description: string;
+    /**
+     * The name used to identify this extension
+     */
+    name: string;
+    /**
+     * The path to the skill directory
+     */
+    path: string;
+    type: 'skill';
 };
 
 /**
